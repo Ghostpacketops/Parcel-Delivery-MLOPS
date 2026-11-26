@@ -1,0 +1,66 @@
+# MP074 settings - every module reads this file through mp074.config.load_params()
+group_id: G128
+problem_id: MP074
+
+paths:
+  train: data/raw/train.csv
+  later: data/raw/later.csv
+  holdout: data/raw/holdout_features.csv
+  findings: reports/findings.yaml
+  evidence: reports/data_checks_evidence.json
+  monitoring: reports/monitoring_report.json
+  model: models/model.joblib          # the CHAMPION that the API serves
+  v1_model: models/v1_model.joblib    # the first model (needed to compare with v2)
+  v1_meta: models/v1_meta.json
+  predictions: predictions/holdout_predictions.csv
+
+columns:
+  target: delivery_days
+  numeric: [distance_km, weight_kg, hub_backlog, pin_code_tier, declared_value_rs, transfers]
+  categorical: [service, destination]
+  group: destination
+  date: date
+  id: record_id
+
+# the clean spellings of the text columns (later.csv uses exactly these)
+levels:
+  service: [standard, express, economy]
+  destination: [Metro, Tier-2, Rural]
+
+# values typed instead of a blank (confirmed by src/mp074/data_checks.py)
+sentinels:
+  transfers: [9999]
+
+checks:
+  leak_corr_threshold: 0.95
+  sentinel_candidates: [-1, -999, 999, 9999, -9999, 99999]
+  sentinel_min_count: 5
+  unit_ratio_flag: 5.0
+  stuck_min_run: 15
+  stuck_min_unique: 20
+  typo_factor: 10
+
+split:
+  val_fraction: 0.2            # last 20% of train (by date) = validation
+  later_train_fraction: 0.7    # first 70% of later.csv goes into v2 training
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment: mp074-delivery-days
+  model_name: mp074-delivery-model
+
+models:
+  ridge_a1: {type: ridge, alpha: 1.0}
+  ridge_a10: {type: ridge, alpha: 10.0}
+  gbr_d3: {type: gbr, n_estimators: 200, max_depth: 3, learning_rate: 0.05}
+  rf_d8: {type: rf, n_estimators: 200, max_depth: 8}
+
+promotion:
+  min_improvement: 0.12        # promote v2 only if MAE is at least 12% lower than v1
+
+monitoring:
+  psi_bins: 10
+
+api:
+  max_declared_value_rs: 35000
+  min_hub_backlog: 0
