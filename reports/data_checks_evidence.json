@@ -1,0 +1,134 @@
+{
+  "leaking_column": {
+    "days_from_tracking_page": {
+      "corr_with_target": 0.9985,
+      "mean_abs_diff_to_target": 0.0613
+    }
+  },
+  "unit_mixup": {
+    "median_per_group": {
+      "distance_km": {
+        "Metro": 1243.5,
+        "Rural": 1293.0,
+        "Tier-2": 1308.0
+      },
+      "weight_kg": {
+        "Metro": 14.09,
+        "Rural": 15.58,
+        "Tier-2": 14.8
+      },
+      "hub_backlog": {
+        "Metro": 2296.0,
+        "Rural": 2181.0,
+        "Tier-2": 2500.0
+      },
+      "pin_code_tier": {
+        "Metro": 2.0,
+        "Rural": 2.0,
+        "Tier-2": 2.0
+      },
+      "declared_value_rs": {
+        "Metro": 10215.5,
+        "Rural": 9887.0,
+        "Tier-2": 10671.0
+      },
+      "transfers": {
+        "Metro": 3.0,
+        "Rural": 3.0,
+        "Tier-2": 3.0
+      }
+    }
+  },
+  "sentinel_value": {
+    "transfers=9999": 46
+  },
+  "duplicate_rows": {
+    "identical_rows": 0,
+    "identical_ignoring_record_id": 0
+  },
+  "stuck_sensor": {
+    "longest_run_per_column": {
+      "distance_km": {
+        "rows": 1,
+        "start": "2026-01-02",
+        "end": "2026-01-02"
+      },
+      "weight_kg": {
+        "rows": 1,
+        "start": "2026-01-02",
+        "end": "2026-01-02"
+      },
+      "hub_backlog": {
+        "rows": 1,
+        "start": "2026-01-02",
+        "end": "2026-01-02"
+      },
+      "declared_value_rs": {
+        "rows": 1,
+        "start": "2026-01-02",
+        "end": "2026-01-02"
+      }
+    }
+  },
+  "target_typos": {
+    "largest_targets": [
+      9.56,
+      9.58,
+      9.59,
+      9.6,
+      9.74,
+      9.87,
+      9.9,
+      10.32
+    ],
+    "median": 6.45
+  },
+  "spelling_variants": {
+    "service": {
+      "raw_distinct_spellings": 18,
+      "real_levels": 3,
+      "counts": {
+        "standard": 355,
+        "economy": 305,
+        "express": 190,
+        "standard ": 18,
+        "sta.": 16,
+        "Standard": 15,
+        " economy": 13,
+        "economy ": 10,
+        " standard": 10,
+        "STANDARD": 10,
+        "Economy": 9,
+        " express": 9,
+        "exp.": 8,
+        "EXPRESS": 8,
+        "eco.": 8,
+        "ECONOMY": 6,
+        "express ": 5,
+        "Express": 5
+      }
+    },
+    "destination": {
+      "raw_distinct_spellings": 3,
+      "real_levels": 3,
+      "counts": {
+        "Tier-2": 481,
+        "Metro": 290,
+        "Rural": 229
+      }
+    }
+  },
+  "later_clean_levels": {
+    "service": [
+      "economy",
+      "express",
+      "standard"
+    ],
+    "destination": [
+      "Metro",
+      "Rural",
+      "Tier-2"
+    ]
+  },
+  "train_sha256": "f5a217313a0a04d9c830bb503c59f3d4f953a37f9451c58eb3496154c61716f1"
+}
